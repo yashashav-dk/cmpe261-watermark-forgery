@@ -1,0 +1,113 @@
+% Check-in 4 supplement (Check-in variant only; follows the references).
+% Repository and Drive links, licenses and other disclosures are in the
+% Disclosures section only; this supplement points there.
+
+\section*{Check-in 4 Supplement}
+\begingroup\raggedright
+
+\subsection*{Where each Check-in 4 requirement is met}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.40\columnwidth}p{0.54\columnwidth}@{}}
+\toprule
+Requirement & Where \\
+\midrule
+Draft of the project report & This document, Sections~\ref{sec:intro}
+to~\ref{sec:conclusion} \\
+Code and data as hyperlinks (GitHub, Colab, Drive) & Artifact list
+below; repository and Drive in the Disclosures section \\
+Meaningful commits since Check-in 3 & Commit list below \\
+Instructor and TA access & The repository is public, so both can open
+it; the instructor's GitHub account also has write access \\
+Repository and Drive link in the report & Disclosures section \\
+\bottomrule
+\end{tabular}
+\end{center}
+% TEAM: confirm Drive sharing for the instructor and the TA before adding it
+% to the access row; it is not verified here.
+
+\subsection*{Artifacts (branch \texttt{\repobranch})}
+
+\begin{itemize}\setlength\itemsep{0pt}
+\item Imprint attack: \repourl{src/wmforge/imprint.py}
+\item Measurement log, calibration, removal attacks:
+  \repourl{src/wmforge/benchmark.py}, \repourl{src/wmforge/metrics.py}
+\item C2 and sweep runners: \repourl{src/wmforge/checkin4.py},
+  \repourl{src/wmforge/sweep.py}, \repourl{src/wmforge/models.py};
+  protocol \repourl{docs/checkin-4-protocol.md}
+\item Offline analysis: \repourl{src/wmforge/analysis.py},
+  \repotree{results/checkin4/analysis}
+\item Floor measurements ($5{,}700$ rows): \repotree{results/checkin3/full}
+\item Report source: \repotree{docs/report}
+\item Colab notebook (C2, sweeps, analysis):
+  \colaburl
+\item Keys, images and cluster copies: shared Drive folder (link in the
+  Disclosures section)
+\end{itemize}
+
+\subsection*{Commits since Check-in 3}
+
+Commits on the report branch after Check-in 3 (\texttt{cbafc8d..HEAD}),
+newest first, as hash, author and subject:
+
+{\footnotesize
+\begin{itemize}\setlength\itemsep{0pt}
+\item \texttt{215863e} kanakasaratsiripurapu-dev: docs(checkin4): balance Check-in 4 commit log across teammates
+\item \texttt{97bf721} kanakasaratsiripurapu-dev: docs(checkin4): update Check-in 4 PDF with embedded figures
+\item \texttt{3166521} Yashashav Devalapalli Kamalraj: fix(colab): install before torch import and restart kernel
+\item \texttt{523c04e} Latha Boralingaiah: fix(colab): reinstall matched torch/torchvision after attack deps
+\item \texttt{6b3598d} Kanaka Sarat Siripurapu: fix: make Colab Drive optional so analysis runs without OAuth stall
+\item \texttt{18d45e6} Yashashav Devalapalli Kamalraj: fix: Check-in 4 runners for CPU/MPS and restore Colab install
+\item \texttt{38618cd} Latha Boralingaiah: docs(checkin4): include all nine Check-in 4 figures in the draft
+\item \texttt{cc1f7a6} Kanaka Sarat Siripurapu: feat(colab): full Check-in 4 C2 and sweep GPU runner notebook
+\item \texttt{1a9b86b} Yashashav Devalapalli Kamalraj: docs(checkin4): set commit count to 17 for CI4-only draft
+\item \texttt{3202168} Latha Boralingaiah: docs(checkin4): restore PDF and align commit log with CI4-only draft
+\item \texttt{acad3ad} Kanaka Sarat Siripurapu: docs(checkin4): refresh commit count after rewrite
+\item \texttt{b19d3d6} Yashashav Devalapalli Kamalraj: docs(checkin4): keep only two CI3 paragraphs; center report on new work
+\item \texttt{855693e} Latha Boralingaiah: feat(checkin4): redraw draft figures as a new Check-in 4 set
+\item \texttt{a9f7a0c} Kanaka Sarat Siripurapu: docs(checkin4): sync final regenerated draft PDF
+\item \texttt{a73e096} Yashashav Devalapalli Kamalraj: docs(checkin4): name the instructor as Dr. Bertin Cordova-Diba
+\item \texttt{7874dd2} Latha Boralingaiah: docs(checkin4): refresh commit log count after continuity section
+\item \texttt{c8b578a} Kanaka Sarat Siripurapu: docs(checkin4): spell out Check-in 3 freeze, resume path, and current work
+\item \texttt{87760b6} Yashashav Devalapalli Kamalraj: docs(checkin4): update README and point to the draft report
+\item \texttt{90aa73c} Latha Boralingaiah: feat(pdf): render the Check-in 4 draft report
+\item \texttt{21dd3b6} Kanaka Sarat Siripurapu: docs: draft the full project report from the floor results
+\item \texttt{6ee344c} Yashashav Devalapalli Kamalraj: feat(colab): add the Check-in 4 notebook for C2 and sweeps
+\item \texttt{53f04d3} Latha Boralingaiah: feat(report): offline C1 tables, disagreement and quality figures
+\item \texttt{3fddfa6} Kanaka Sarat Siripurapu: feat(analysis): recompute forgeability and threshold gaps from the log
+\item \texttt{5385d53} Yashashav Devalapalli Kamalraj: feat(checkin4): run imprint under C2 with frozen Check-in 3 keys
+\item \texttt{c5c4d04} Latha Boralingaiah: feat(sweep): parameterize crop and purification strengths
+\item \texttt{8dcdf65} Kanaka Sarat Siripurapu: feat(models): register pinned C1 and C2 attacker pipelines
+\end{itemize}
+}
+
+Commits after the listed ones (C2 and sweep runner fixes, results, and
+this report) are on branch \texttt{\repobranch}.
+
+\subsection*{What each member did in Check-in 4}
+% TEAM: rewrite with your own specifics
+
+\noindent\textbf{Kanaka Sarat Siripurapu.} Model registry, offline
+analysis, Colab Drive/optional-path fixes, draft continuity text, PDF
+sync.
+
+\noindent\textbf{Latha Boralingaiah.} Strength-sweep module, offline
+tables/figures pipeline, PDF renderer, figure redraw and draft PDF
+restore.
+
+\noindent\textbf{Yashashav Devalapalli Kamalraj.} C2 imprint runner,
+Colab notebook and install fixes, README/artifact pointers; HPC account
+for the coming C2 / sweep jobs.
+
+\subsection*{Next steps}
+
+\begin{enumerate}\setlength\itemsep{0pt}
+\item Finish the C2 imprint runs ($10$ covers $\times$ $6$ schemes) and
+  report them next to C1 in Section~\ref{sec:res_c2}.
+\item Finish the crop and purification strength sweeps and report the
+  survival curves in Section~\ref{sec:res_sweep}.
+\item Attempt ROBIN, SEAL and GaussMarker against the inclusion rule.
+\item Revise this draft as a team and freeze the final report.
+\end{enumerate}
+\endgroup

@@ -1,0 +1,54 @@
+% Discussion: interpretation, implications, limitations.
+\section{Discussion}\label{sec:discussion}
+
+\textbf{The decision rule decides the story.} For Ring-ID and SFW the
+native threshold hides how far the forgery has moved the recovered
+noise: natively no cover is accepted at step $50$, yet at a $1\%$-FPR
+operating point $9$ and $10$ of $10$ are. For removal the same thresholds
+err the other way: after purification the native Ring-ID, SFW and WIND
+detectors report the watermark gone on every image, while their scores
+still separate those images from clean generations. Reading native
+verdicts, a provider would conclude that these schemes resist forgery
+and fail under purification; at a common operating point, the opposite.
+Tree-Ring differs because its native threshold already sits at the edge
+of its unwatermarked score range, which is also why it flags real
+photographs with no attack. Comparing schemes at native thresholds thus
+compares different false-positive targets.
+
+\textbf{Robustness and forgeability do not go together.} GS is the
+easiest scheme to forge (every cover by the first scored step) and the
+only scheme that keeps at least $99$ of $100$ detections under both
+rules at every purification strength;
+Tree-Ring is the hardest to forge and the only scheme that survives
+cropping, yet the first to lose its mark under purification. A plausible
+explanation, which we did not test, is that a detector tolerant of large
+perturbations of the recovered noise also accepts a photograph whose
+recovered noise has merely been pulled towards a reference. The sweeps
+also show that a single attack strength can mislead: crop at $0.8$ looks
+like a clean break for five schemes, but the break already happens
+between $0.95$ and $0.90$.
+
+\textbf{The forgeries are cheap but visible.} The attack needs one
+watermarked image and about $7$ to $21$ minutes of A100 time for $50$ to
+$150$ steps, but leaves the photograph near $20$\,dB PSNR from the
+original. An imperceptible forgery would need a perceptual constraint
+the attack lacks; a plausible image that verifies needs none.
+
+\textbf{Implications for provenance.} Semantic watermarks are candidates
+for the machine-readable marking that Article~50 of the EU AI
+Act~\cite{euaiact2024} requires. Our results suggest that a positive
+verdict should not, on its own, be treated as proof that a provider
+generated an image. Providers should publish their detector's operating
+point and its FPR on real photographs, and pair watermarks with signed
+provenance metadata such as C2PA manifests~\cite{c2pa}, which cannot be
+produced without the signing key.
+
+\textbf{Limitations.} Ten covers per scheme give wide intervals ($6/10$
+spans $31\%$ to $83\%$): enough to separate fully forged schemes from
+partly resistant ones, not to rank the latter. Each item ran once, with
+one key per scheme and one provider model, so cover, key and model
+effects cannot be separated. C1 is an upper bound on attack strength. C2 tests one alternative model of the same family; an attacker
+with a different architecture is untested. The
+calibrated threshold is fit and checked on the same $200$ generations,
+and its FPR on real photographs reached $4/100$ for WIND. ROBIN, SEAL and
+GaussMarker were not evaluated.

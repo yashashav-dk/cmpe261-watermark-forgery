@@ -1,0 +1,32 @@
+% All disclosures live here and only here (identical in both PDF variants).
+% DISCLOSURE: team must confirm scope covers all AI use in earlier phases
+\section*{Disclosures}
+
+\noindent\textbf{AI assistance.} The authors used Claude (Anthropic), an
+AI assistant, to draft the text of this report from the team's earlier
+check-in documents, notes and results; to write the scripts that generate
+the report's figures and tables, and its \LaTeX{} layout; and to prepare,
+debug and launch the cluster jobs for the C2 and strength-sweep
+experiments. The experimental design, the earlier benchmark code and
+results, and the final edits are the authors' own. All three authors
+reviewed and revised the text and take full responsibility for its
+content.
+
+\noindent\textbf{Authors and enrollment.} All three authors, Kanaka Sarat
+Siripurapu, Latha Boralingaiah and Yashashav Devalapalli Kamalraj, are
+enrolled in CMPE~261 (Fall~2026) at San Jos\'e State University. There
+are no contributors outside the class.
+
+\noindent\textbf{Publication status.} This work has not been submitted to
+any conference or journal.
+
+\noindent\textbf{Source code and data.} Code, measurement logs,
+calibrations and figures are in the public repository
+\repohome{} (branch \texttt{\repobranch}), licensed under the GNU General Public
+License v3.0. Saved keys, images and cluster copies are in the shared
+Drive folder \driveurl.
+The imprint attack is adapted from the GPL-3.0 code of M\"uller
+et~al.~\cite{mueller2025imprint}. Dependencies: MarkDiffusion and
+Diffusers (Apache-2.0), LPIPS (BSD-2-Clause) and scikit-image
+(BSD-3-Clause). Model weights: Stable Diffusion 2.1-base (CreativeML Open
+RAIL++-M) and Stable Diffusion 1.5 (CreativeML OpenRAIL-M).

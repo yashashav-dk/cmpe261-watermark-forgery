@@ -1,0 +1,10 @@
+{
+  "condition": "C2",
+  "attacker": {
+    "condition": "C2",
+    "role": "cross_weight_attacker",
+    "model_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "notes": "Stable Diffusion 1.5; used only as the imprint attacker"
+  }
+}

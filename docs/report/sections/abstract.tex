@@ -1,0 +1,38 @@
+% Abstract: problem, approach, quantitative results, conclusions (<= 300 words).
+% Written for a non-specialist reader: each technical term is explained in place.
+\begin{abstract}
+AI image generators can hide an invisible watermark in every image they
+make, so providers can later recognize their outputs. Semantic
+watermarks hide a secret pattern in the random noise an image is
+generated from, and are usually tested against removal. We test the
+opposite failure, forgery: can an attacker make a real photograph pass
+the provider's watermark check, so the detector claims an image the
+provider never made? With one watermarked image, a public image
+generator and no key, we used an imprint attack, which edits a
+photograph until the generator's reading of it matches the watermarked
+image, to forge ten real photographs against six schemes (Tree-Ring,
+Ring-ID, SFW, Gaussian Shading, WIND, PRC) on Stable Diffusion~2.1-base.
+We judged each forgery at the scheme's own threshold and at one shared
+threshold that wrongly flags $1\%$ of unwatermarked images, and measured
+how much cropping and regeneration (``purification'') each watermark
+survives. With the provider's model, every scheme accepted at least $6$
+of $10$ forged photographs after $150$ steps; Gaussian Shading, PRC and
+WIND accepted all $10$. With a different public model, Stable
+Diffusion~1.5, the shared threshold still accepted
+\CtwoForgedCalTotal{} of \CtwoNTotal{} forgeries, as many as before: the
+provider's model is not needed. At the shared
+threshold, Ring-ID and SFW, resistant at their own
+thresholds, accepted $9$ and $10$ of $10$ forgeries after $50$
+steps. No scheme survived both edits: a crop keeping $90\%$ of each side
+left at most $13$ of $100$ detections for five schemes, while
+regeneration defeated Tree-Ring, the only crop-resistant scheme, and spared Gaussian
+Shading, the easiest to forge. The forgeries are cheap but visible
+(about $20$\,dB PSNR). A watermark match alone is not proof of
+origin, schemes must be compared at the same false-positive rate, and
+resisting removal does not imply resisting forgery.
+\end{abstract}
+
+\begin{IEEEkeywords}
+diffusion models, semantic watermarking, forgery, false attribution,
+content provenance
+\end{IEEEkeywords}

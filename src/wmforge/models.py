@@ -29,7 +29,7 @@ ATTACKER_C2 = ModelSpec(
     condition="C2",
     role="cross_weight_attacker",
     model_id="stable-diffusion-v1-5/stable-diffusion-v1-5",
-    revision="451f4fe16113bdc1c2ae000260dc525a8138637d",
+    revision="451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
     notes="Stable Diffusion 1.5; used only as the imprint attacker",
 )
 

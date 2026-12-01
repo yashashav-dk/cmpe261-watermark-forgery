@@ -1,0 +1,49 @@
+% Related work: schemes, forgery attacks, removal attacks and benchmarks.
+\section{Related Work}\label{sec:related}
+
+\textbf{Semantic watermarks for diffusion models.} Tree-Ring~\cite{treering2023}
+writes a ring pattern into the Fourier transform of the initial noise and
+detects it by DDIM inversion~\cite{ddim2021} followed by an $L_1$ distance
+to the key. Ring-ID~\cite{ringid2024} shows that part of Tree-Ring's
+apparent robustness comes from the distribution shift its pattern
+introduces, and redesigns the key so that many keys can be told apart.
+SFW~\cite{sfw2025} keeps the Fourier-domain pattern consistent with a
+real-valued noise to improve robustness and image quality.
+WIND~\cite{wind2025} combines a Fourier group index with a salted family
+of initial noises, so the noise carries no fixed pattern. Gaussian
+Shading~\cite{gaussianshading2024} maps key bits to the noise through
+Gaussian quantiles and leaves the noise distribution unchanged;
+PRC~\cite{prc2025} uses a pseudorandom error-correcting code and proves
+that watermarked outputs are computationally indistinguishable from
+unwatermarked ones. ROBIN~\cite{robin2024}, SEAL~\cite{seal2025} and
+GaussMarker~\cite{gaussmarker2025} add an optimized hiding prompt, a
+caption-bound key and a learned noise restorer, respectively.
+MarkDiffusion~\cite{markdiffusion} implements these schemes behind one
+interface with shared detection code, which makes a cross-scheme
+benchmark practical. The scheme papers evaluate mainly detection
+accuracy and robustness to removal.
+
+\textbf{Forgery attacks.} Saberi et al.~\cite{saberi2024robustness}
+derive limits for watermark-based detectors and give an early spoofing
+attack. M\"uller et al.~\cite{mueller2025imprint} introduce the
+black-box \emph{imprint} attack that we adopt: it optimizes a cover image
+until the attacker's inversion of it matches the inversion of one
+watermarked reference, with no knowledge of the scheme. They evaluate
+Tree-Ring and Gaussian Shading. Jain et al.~\cite{jain2025forging} forge
+and remove latent-noise watermarks from a single image across more
+schemes, but not on a common model, threshold policy and step budget,
+and not next to removal results.
+
+\textbf{Removal attacks and benchmarks.} WAVES~\cite{waves2024} ranks
+image watermarks under distortions, regeneration and adversarial
+attacks. Zhao et al.~\cite{zhao2024invisible} prove that regeneration
+through a generative model removes any pixel-space watermark of bounded
+strength; DiffPure~\cite{diffpure2022} is the purification procedure
+that such regeneration attacks reuse. UnMarker~\cite{unmarker2025}
+attacks the spectral content of an image directly and also reaches
+semantic watermarks. These works measure removal only.
+
+\textbf{This work.} We place forgery and removal side by side for six
+schemes on one model, one set of photographs, fixed attack budgets, and
+two decision rules, and we show that the decision rule alone can make a
+scheme look resistant to forgery or fragile to removal.

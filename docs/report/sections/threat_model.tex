@@ -1,0 +1,31 @@
+% Threat model: provider, attacker goal and capabilities, conditions C1/C2.
+\section{Threat Model}\label{sec:threat}
+
+\textbf{Provider.} The provider generates images with a text-to-image
+diffusion model, embeds a semantic watermark with a secret key, and
+offers a detector that inverts any image with its own model and returns
+a verdict: watermarked (``made by us'') or not. The provider chooses the
+threshold; we consider the toolkit's native threshold and one calibrated
+to a $1\%$ false-positive rate (FPR) on the provider's own unwatermarked
+generations.
+
+\textbf{Attacker goal.} The attacker wants \emph{false attribution}: a
+real photograph that the provider never generated should verify as
+watermarked. A forgery succeeds when the provider's detector flags the
+edited photograph at a given attack budget.
+
+\textbf{Attacker capabilities.} The attacker is black-box with respect
+to the watermark. It holds one watermarked image from the provider (for
+example, one posted online), a public diffusion model it can run and
+differentiate, and a GPU. It does not know the scheme, the key, the
+detector or its threshold, and it never queries the detector during the
+attack. It may change pixels freely; we measure how much it does.
+
+\textbf{Attacker-model conditions.} Under \emph{C1} the attacker uses the
+provider's own model (Stable Diffusion 2.1-base). This assumes the
+provider serves openly released weights and gives an upper bound on
+attack success. Under \emph{C2} the attacker uses Stable Diffusion~1.5,
+a model of the same family with different weights and text encoder,
+which tests whether the forgery transfers when the attacker's inversion
+differs from the provider's. An attacker with a different architecture
+is left to future work.

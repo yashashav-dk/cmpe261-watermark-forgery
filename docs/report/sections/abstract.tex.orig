@@ -1,0 +1,28 @@
+% Abstract: plain language, ~200 words. C1 floor findings only.
+\begin{abstract}
+Companies that run image generators increasingly hide an invisible
+watermark in every picture they produce, so that they can later check
+whether an image came from them. One promising family, semantic
+watermarks, hides the mark in the random noise from which a diffusion
+model starts drawing. These watermarks are usually tested for one
+failure: can someone erase the mark? We test the opposite failure: can
+someone add the mark to a real photograph, so that the provider's
+checker wrongly claims the photo as its own? Using one watermarked image
+and a public copy of the provider's model, but no secret key, we edited
+ten real photographs against each of six published watermarking schemes
+on Stable Diffusion 2.1. After 150 optimization steps, the checkers of
+three schemes accepted all ten edited photographs and the other three
+accepted six or seven. How strict the checker is set matters as much as
+the scheme: at a setting that wrongly flags 1\% of the provider's own unmarked
+images, two
+of the seemingly resistant schemes accepted all ten photographs, and the
+same choice flips which schemes appear to survive a common clean-up
+edit. The edits are visible, and the easiest scheme to forge was among
+the hardest to erase. A watermark match alone should not be treated as
+proof of where an image came from.
+\end{abstract}
+
+\begin{IEEEkeywords}
+diffusion models, semantic watermarking, forgery, false attribution,
+content provenance
+\end{IEEEkeywords}

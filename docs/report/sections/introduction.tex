@@ -1,0 +1,68 @@
+% Introduction: problem, motivation, approach, contributions, roadmap.
+\section{Introduction}\label{sec:intro}
+
+Text-to-image diffusion models produce photorealistic images, and their
+providers are under pressure to show which images they generated.
+Article~50 of the EU AI Act~\cite{euaiact2024} requires providers of
+image-generating systems to mark their outputs in a machine-readable
+way, and the Coalition for Content Provenance and Authenticity (C2PA)
+standard~\cite{c2pa} attaches signed provenance
+records to media. \emph{Semantic} watermarks are a recent candidate for
+the marking: the provider plants a keyed pattern in the initial noise
+from which the model starts, and the detector recovers that noise from a
+candidate image by inverting the sampler of Denoising Diffusion
+Implicit Models (DDIM)~\cite{ddim2021} and checks the
+pattern~\cite{treering2023,gaussianshading2024}. Because the mark lives
+in the image content rather than in fine pixel detail, these schemes
+survive many common edits.
+
+Evaluations of semantic watermarks mostly ask whether an attacker can
+\emph{remove} the mark. The opposite failure, \emph{forgery}, is at
+least as damaging for provenance: if an ordinary photograph can be made
+to verify as watermarked, the detector attributes to the provider an
+image it never produced, which can be used to blame the provider for
+harmful content or to lend false credibility to a fake. M\"uller
+et~al.~\cite{mueller2025imprint} showed that a black-box \emph{imprint}
+attack forges Tree-Ring and Gaussian Shading from one watermarked image.
+The attack needs no key: the attacker recovers the hidden noise of one
+watermarked image with a public model, then edits a real photograph,
+step by step, until the same recovery applied to the photograph lands
+on that noise, so the provider's detector finds its own pattern there.
+How other schemes fare, how the answer depends on the detector's
+threshold, and how forgery compares with removal on the same detectors
+had not been measured under one protocol.
+
+We build that measurement on the MarkDiffusion
+toolkit~\cite{markdiffusion}. For six semantic schemes on Stable
+Diffusion 2.1-base (Tree-Ring, Ring-ID, SFW, WIND, Gaussian Shading and
+PRC) we measure clean and real-photo detection, forgery of the same ten
+real photographs at fixed budgets of $50$, $100$ and $150$ optimization
+steps, and survival under four removal attacks, all at the toolkit's
+native threshold and at a common threshold calibrated to a $1\%$
+false-positive rate. We repeat the forgery with an attacker that holds a different model
+(Stable Diffusion~1.5) and sweep the strength of the crop and
+purification attacks. Our contributions are:
+\begin{enumerate}
+  \item a forgery-and-removal benchmark for six semantic schemes on one
+  model, one set of photographs and fixed attack budgets, with
+  $13{,}200$ logged detections and the code released;
+  \item false-attribution rates showing that every scheme is forged on at
+  least $6$ of $10$ photographs at its native threshold, and a
+  forgeability order from Gaussian Shading to the Fourier ring schemes;
+  \item evidence that the attacker does not need the provider's model:
+  with Stable Diffusion~1.5 the calibrated rules accept
+  \CtwoForgedCalTotal{} of \CtwoNTotal{} forgeries, as many as with the
+  provider's model;
+  \item evidence that the decision rule alone reverses conclusions:
+  native thresholds hide forgery for Ring-ID and SFW, and hide surviving
+  signal after purification for Ring-ID, SFW and WIND;
+  \item strength sweeps ($6{,}600$ detections) showing that no scheme
+  survives both crop and purification, and that the easiest scheme to
+  forge is the one that purification cannot remove.
+\end{enumerate}
+
+Sections~\ref{sec:related} and~\ref{sec:threat} cover related work and
+the threat model, Sections~\ref{sec:method} and~\ref{sec:setup} the
+method and setup, Section~\ref{sec:results} the results, and
+Sections~\ref{sec:discussion} and~\ref{sec:conclusion} discussion and
+conclusions.

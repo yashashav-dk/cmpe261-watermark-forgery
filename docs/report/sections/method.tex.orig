@@ -1,0 +1,169 @@
+% Method: watermark model, detection, thresholds, forgery attack, removal,
+% statistics. Every symbol is defined where it first appears.
+\providecommand{\wfinput}[1]{\IfFileExists{generated/#1.tex}{\input{generated/#1}}{}}
+
+\section{Method}\label{sec:method}
+
+Fig.~\ref{fig:pipeline} shows the setting: the provider generates a
+watermarked reference, the attacker imprints that reference's recovered
+noise onto a real cover photograph, and the provider's detector decides.
+In code, the scheme harness, the attacks and the measurement layer
+exchange only images, so a scheme or an attack can be changed without
+touching the other side.
+
+\wfinput{fig_pipeline}
+
+\subsection{Semantic watermarks in the initial noise}
+
+A latent diffusion model~\cite{ldm2022} has an encoder $\mathcal{E}$, a
+decoder $\mathcal{D}$ and a noise predictor $\epsilon_\theta$. It samples
+an image as $x=\mathcal{D}(G_\theta(z_T,y))$, where $z_T\in\mathbb{R}^{4\times
+64\times 64}$ is the initial noise, $y$ the prompt and $G_\theta$ the
+deterministic DDIM sampler~\cite{ddim2021}. A semantic watermark with secret key $k$ replaces
+the Gaussian draw with a keyed one,
+\begin{equation}\label{eq:embed}
+  z_T^{w}=W_k(\varepsilon),\qquad \varepsilon\sim\mathcal{N}(0,I),
+\end{equation}
+and leaves the model untouched. Tree-Ring~\cite{treering2023},
+Ring-ID~\cite{ringid2024} and SFW~\cite{sfw2025} overwrite a ring-shaped
+set $M$ of Fourier coefficients of $\varepsilon$ with a key pattern
+$k_M$; WIND~\cite{wind2025} draws $z_T^{w}$ from a salted family of
+noises indexed by a Fourier group key. Gaussian Shading
+(GS)~\cite{gaussianshading2024} maps a key-derived bit string
+$b\in\{0,1\}^n$ to the noise through the Gaussian quantile function,
+$z_{T,i}^{w}=\Phi^{-1}\!\big((b_i+u_i)/2\big)$ with $u_i\sim\mathcal{U}(0,1)$,
+so the sign of each entry carries one bit; PRC~\cite{prc2025} chooses the
+signs from a pseudorandom error-correcting codeword instead.
+
+\subsection{DDIM inversion and detection}
+
+Every detector first recovers an estimate of the initial noise. With
+$\bar\alpha_t$ the noise schedule and the empty prompt $\varnothing$, one
+inverse DDIM step is
+\begin{equation}\label{eq:ddim}
+\begin{aligned}
+  z_{t+1}&=\sqrt{\bar\alpha_{t+1}}\,\hat z_0(z_t)+\sqrt{1-\bar\alpha_{t+1}}\,
+  \epsilon_\theta(z_t,t,\varnothing),\\
+  \hat z_0(z_t)&=\big(z_t-\sqrt{1-\bar\alpha_t}\,
+  \epsilon_\theta(z_t,t,\varnothing)\big)/\sqrt{\bar\alpha_t}.
+\end{aligned}
+\end{equation}
+Composing~\eqref{eq:ddim} over $50$ steps gives the inversion map
+$\mathcal{I}_\theta$, and the recovered noise of an image $x$ is
+\begin{equation}\label{eq:invert}
+  \hat z_T(x)=\mathcal{I}_\theta\big(\mathcal{E}(x)\big).
+\end{equation}
+Each scheme then computes a detection statistic $s(x)=S_k(\hat z_T(x))$.
+We orient every statistic so that larger means ``more watermarked''. For
+the Fourier schemes $s(x)=-\tfrac{1}{|M|}\sum_{j\in M}\lvert
+\mathcal{F}(\hat z_T)_j-k_j\rvert$, the negated $L_1$ distance to the key;
+for GS $s(x)$ is the fraction of recovered sign bits that match $b$; for
+WIND it is a cosine similarity. A detector flags $x$ when
+\begin{equation}\label{eq:native}
+  \delta_{\mathrm{nat}}(x)=\mathbb{1}\big[s(x)\ge\tau\big],
+\end{equation}
+where $\tau$ is the toolkit's \emph{native} threshold: an $L_1$
+distance below $50$ for Tree-Ring, Ring-ID and SFW, bit accuracy above
+$0.7$ for GS, and cosine similarity above $0.5$ for WIND. PRC has no
+threshold; its native verdict is the output of its codeword decoder.
+
+\subsection{Native and calibrated operating points}
+
+Native thresholds encode different false-positive targets (PRC's
+configuration targets $10^{-9}$, Tree-Ring's a fixed distance), so equal
+acceptance rates do not mean equal security. We therefore also score
+every image at a common operating point. Let $s_{(1)}\le\dots\le
+s_{(n)}$ be the order statistics of the oriented scores of $n=200$
+unwatermarked generations. The calibrated threshold for a target
+false-positive rate $\alpha=0.01$ is
+\begin{equation}\label{eq:calib}
+  \tau_{\mathrm{cal}}=s_{(\lceil(1-\alpha)n\rceil)}=s_{(198)},\qquad
+  \delta_{\mathrm{cal}}(x)=\mathbb{1}\big[s(x)>\tau_{\mathrm{cal}}\big].
+\end{equation}
+The strict inequality admits at most $\alpha n=2$ of the calibration
+images, and fewer under ties. The operating point is empirical, with a
+resolution of $0.5$ percentage points; it is not a proven population
+rate. For PRC the calibrated test thresholds the decoder's raw score and
+is reported separately from its native verdict.
+
+\subsection{Imprint forgery}
+
+The forgery attack is the imprint attack of M\"uller
+et~al.~\cite{mueller2025imprint}, re-implemented against the toolkit's
+dependencies. The attacker has a cover photograph $c$, one watermarked
+reference image $x^{w}$, and its own model $(\mathcal{E}_a,\mathcal{D}_a,
+\epsilon_\phi)$ with inversion map $\mathcal{I}_\phi$. It computes the
+target noise once, without gradients, as $\hat z^{\mathrm{ref}}=
+\mathcal{I}_\phi(\mathcal{E}_a(x^{w}))$, initializes the optimization
+variable at the cover's latent, $z^{(0)}=\mathcal{E}_a(c)$, and
+minimizes
+\begin{equation}\label{eq:imprint}
+  \mathcal{L}(z)=\frac{1}{d}\,\big\lVert \mathcal{I}_\phi(z)-
+  \hat z^{\mathrm{ref}}\big\rVert_2^2,
+\end{equation}
+where $d$ is the latent dimension. Each step back-propagates through all
+$50$ calls of $\epsilon_\phi$ in $\mathcal{I}_\phi$ (with gradient
+checkpointing) and applies Adam~\cite{adam2015} with learning rate
+$\eta=10^{-2}$:
+\begin{equation}\label{eq:adam}
+  z^{(i+1)}=z^{(i)}-\eta\,\frac{\hat m^{(i)}}{\sqrt{\hat v^{(i)}}+
+  \epsilon_{\mathrm{A}}},
+\end{equation}
+with $\hat m^{(i)},\hat v^{(i)}$ the bias-corrected moment estimates of
+$\nabla\mathcal{L}(z^{(i)})$. The forged image at budget $b$ is
+$\tilde x_b=\mathcal{D}_a(z^{(b)})$. The loss refers to no scheme, key
+or detector, so one implementation attacks every scheme, and the
+attacker never sees a verdict.
+
+We run one trajectory of $150$ steps per cover and score the images at
+the fixed budgets $b\in\{50,100,150\}$; the detector is also logged every
+$10$ steps for diagnosis only. Fixed budgets matter: stopping at the
+first positive verdict would give the attacker detector access that our
+threat model denies. For $N$ covers the \emph{false-attribution
+rate} at budget $b$ under rule $r\in\{\mathrm{nat},\mathrm{cal}\}$ is
+\begin{equation}\label{eq:far}
+  \mathrm{FAR}_r(b)=\frac{1}{N}\sum_{j=1}^{N}\delta_r\big(\tilde x_b^{(j)}\big),
+\end{equation}
+read next to the rate at which the same rule flags untouched real
+photographs. We also report each cover's first accepted step,
+$t^{\star}_j=\min\{t\in\{10,20,\dots,150\}:\delta_r(\tilde x^{(j)}_t)=1\}$,
+and its median over covers, as a measure of forgeability.
+
+\subsection{Removal attacks}
+
+Forgery and removal are opposite failures, so we measure both on the
+same detectors. A removal attack $A$ is applied to the $100$ watermarked
+generations and the survival rate is $R_r(A)=\frac{1}{100}\sum_i
+\delta_r(A(x_i^{w}))$. The four attacks are JPEG compression at quality
+$q=95$; Gaussian blur of radius $2$; a centered crop that keeps a
+fraction $\rho=0.8$ of each side, resized back to $512\times512$; and
+diffusion purification~\cite{diffpure2022} at strength $\sigma=0.3$,
+which noises the latent to a fraction $\sigma$ of the diffusion schedule
+and denoises it with the provider's model (empty prompt, no guidance).
+Crop removes most watermarks and purification splits the two decision
+rules most (Section~\ref{sec:results}), so both are also swept, over
+$\rho\in\{0.95,0.90,0.85,0.80,0.70,0.60\}$ and
+$\sigma\in\{0.1,0.2,0.3,0.4,0.5\}$, to find where each scheme and rule
+fails.
+
+\subsection{Image quality and statistics}
+
+A forgery that destroys the photograph is not a credible attack, so we
+measure how much the imprint changes the cover. For $8$-bit images with
+$P$ pixel-channel values, the peak signal-to-noise ratio is
+\begin{equation}\label{eq:psnr}
+  \mathrm{PSNR}(c,\tilde x)=10\log_{10}\frac{255^2}{\frac{1}{P}
+  \sum_{p=1}^{P}(c_p-\tilde x_p)^2}\ \mathrm{dB},
+\end{equation}
+together with the structural similarity index (SSIM)~\cite{ssim2004} and
+the learned perceptual image patch similarity (LPIPS)~\cite{lpips2018}
+with an AlexNet backbone. Rates carry $95\%$ Wilson score intervals~\cite{wilson1927}:
+for $k$ successes in $n$ trials, $\hat p=k/n$ and $z=1.96$,
+\begin{equation}\label{eq:wilson}
+  \frac{\hat p+\frac{z^2}{2n}\pm z\sqrt{\frac{\hat p(1-\hat p)}{n}+
+  \frac{z^2}{4n^2}}}{1+\frac{z^2}{n}}.
+\end{equation}
+Unlike the normal approximation or the bootstrap, this interval stays
+informative at $k=0$ and $k=n$, which are common at $n=10$: $10/10$
+gives $[72\%,100\%]$. Mean quality metrics carry $95\%$ percentile
+bootstrap intervals from $10{,}000$ resamples over covers.

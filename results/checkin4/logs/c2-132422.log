@@ -1,0 +1,21 @@
+=== start 2026-11-17T18:34:04-08:00 job=132422 restart=0 host=g19.hpc.coe cvd=0
+NVIDIA H100 PCIe, 81559 MiB
+wmforge from /scratch/cmpe295-bertin/runs/cmpe261-checkin4-20261117T233359Z/repo/src/wmforge/__init__.py torch 2.10.0+cu128
+ok          541 model_index.json
+ok          308 scheduler/scheduler_config.json
+ok          342 feature_extractor/preprocessor_config.json
+ok       524619 tokenizer/merges.txt
+ok          472 tokenizer/special_tokens_map.json
+ok          806 tokenizer/tokenizer_config.json
+ok      1059962 tokenizer/vocab.json
+ok          617 text_encoder/config.json
+Traceback (most recent call last):
+  File "/scratch/cmpe295-bertin/runs/cmpe261-checkin4-20261117T233359Z/jobs/verify_sd15.py", line 22, in <module>
+    blob = (snapshot / name).resolve(strict=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/fs/sfs/scratch/cmpe295-bertin/runs/cmpe261-checkin3-20261026T230208-1dc8d6/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1240, in resolve
+    s = self._flavour.realpath(self, strict=strict)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 424, in realpath
+  File "<frozen posixpath>", line 468, in _joinrealpath
+FileNotFoundError: [Errno 2] No such file or directory: '/fs/sfs/scratch/cmpe295-bertin/runs/cmpe261-checkin4-20261117T233359Z/cache/huggingface/hub/models--stable-diffusion-v1-5--stable-diffusion-v1-5/snapshots/451f4fe16113bff5a5d2269ed5ad43b0592e9a14/text_encoder/model.safetensors'

@@ -1,0 +1,21 @@
+% Conclusion: what was learned in plain terms, and future work.
+\section{Conclusion}\label{sec:conclusion}
+
+Invisible watermarks that live in a diffusion model's starting noise are
+hard to erase with everyday edits, but we found they are not hard to
+fake. With one watermarked picture, a public copy of the provider's
+model and about twenty minutes of GPU time per photograph, an attacker
+made real photographs pass as watermarked for all six schemes we tested:
+three accepted every photograph and the others most of them. Whether a
+scheme looks safe also depends on a setting the provider chooses, the
+detector's threshold: at a common setting, two schemes that looked
+resistant accepted every photograph. The forgeries are visibly altered,
+and the scheme hardest to erase was among the easiest to fake. A
+watermark match should be one piece of evidence about where an image
+came from, not proof.
+
+Future work will complete the different-model attacker and the removal
+sweeps, add photographs, keys and seeds to tighten the intervals, add
+the remaining schemes and a different-architecture attacker, and test
+whether a perceptual constraint can make forgeries invisible or a
+detector change can make them fail.

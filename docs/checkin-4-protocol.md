@@ -14,7 +14,8 @@ Pinned choices for the target items started after Check-in 3. The floor (F1 to F
 
 ## Condition C2
 
-- Attacker: `stable-diffusion-v1-5/stable-diffusion-v1-5` @ `451f4fe16113bdc1c2ae000260dc525a8138637d`
+- Attacker: `stable-diffusion-v1-5/stable-diffusion-v1-5` @ `451f4fe16113bff5a5d2269ed5ad43b0592e9a14`
+- Pin correction (2026-11-17): the hash first recorded here, `451f4fe16113bdc1c2ae000260dc525a8138637d`, does not exist on the Hugging Face Hub (HTTP 404). It shares its first 13 characters with the repository's head commit, `451f4fe16113bff5a5d2269ed5ad43b0592e9a14`, which is the revision used for every C2 run. No C2 run used the earlier value.
 - Command: `python -m wmforge.checkin4 c2-imprint --checkin3 results/checkin3/full --out results/checkin4/c2`
 - Detection still uses the provider pipeline and the Check-in 3 keys
 - Output identity is bound in `results/checkin4/c2/manifest.json`

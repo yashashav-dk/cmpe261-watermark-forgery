@@ -1,0 +1,59 @@
+% Experimental setup: models, toolkit, data, seeds, budgets, compute.
+\section{Experimental Setup}\label{sec:setup}
+
+\textbf{Models.} The provider runs Stable Diffusion 2.1-base~\cite{sd21}
+from a community mirror of the original weights
+(\nolinkurl{Manojb/stable-diffusion-2-1-base}, revision \texttt{0094d48})
+at $512\times512$, with $50$ DDIM sampling steps, guidance scale $7.5$,
+$50$ inversion steps at detection, and full precision. The C1 attacker
+uses the same weights; the C2 attacker uses Stable Diffusion~1.5
+(\nolinkurl{stable-diffusion-v1-5/stable-diffusion-v1-5}, revision
+\texttt{451f4fe})~\cite{sd15}. Everything runs on Diffusers~\cite{diffusers}
+$0.40.0$ and PyTorch $2.10$.
+
+\textbf{Schemes.} All schemes run through MarkDiffusion
+$1.0.2$~\cite{markdiffusion} at a pinned commit, each with its bundled
+default configuration and native threshold. Each scheme's key is drawn
+once from a fixed seed and saved, so every stage uses the same key. A
+scheme enters the benchmark only if it runs without training and reaches
+a native true-positive rate (TPR) of at least $90\%$ and an FPR of at
+most $5\%$ on its clean baseline; forgery rates for a detector that fails
+on clean images would be meaningless. ROBIN~\cite{robin2024},
+SEAL~\cite{seal2025} and GaussMarker~\cite{gaussmarker2025} need extra
+pretrained assets and were not attempted.
+
+\textbf{Data.} Prompts come from the Stable-Diffusion-Prompts evaluation
+split bundled with MarkDiffusion, and real photographs from MS-COCO
+val2017 (Microsoft Common Objects in Context)~\cite{coco2014},
+center-cropped and resized to $512\times512$; both subsets
+are drawn with seed $261$ and their identifiers are committed. Per
+scheme, the clean baseline has $100$ watermarked and $200$ unwatermarked
+generations from the same prompt list, and the real-photo baseline $100$
+photographs. The first $10$ photographs are the forgery covers, shared
+by all schemes, each forged against its own watermarked reference.
+Generation $i$ uses seed $261+i$ (plus $100{,}000$ when unwatermarked)
+and cover $j$ uses seed $10{,}000+j$; each item runs once.
+
+\textbf{Measurements and compute.} The log holds \NRows{} measurements:
+\NBaselineRows{} baseline detections, \NImprintRows{} forgery evaluations
+(\NForgeryTrials{} trajectories scored every \ValidateEvery{} steps), and
+\NRemovalRows{} removal detections ($4$ attacks $\times$
+\NRemovalPerAttack{} images $\times$ \NSchemes{} schemes). The median imprint step takes \StepSecRTX\,s on an
+NVIDIA RTX PRO 6000 and \StepSecLFour\,s on an L4 (both on Colab) and
+\StepSecAHundred\,s on an A100 40\,GB on the San Jos\'e State University
+College of Engineering cluster, about \CoverSecAHundred\,s per $150$-step trajectory. The run started on Colab, lost
+its runtime mid-forgery, resumed from optimizer checkpoints saved every
+$10$ steps, and finished in one $17$-hour A100 job. Trajectories are
+therefore not bit-identical across GPU types; no conclusion depends on
+that precision.
+
+\textbf{Sweep and C2 runs.} The strength sweeps re-attack the same
+\NRemovalPerAttack{} watermarked images per scheme at six crop ratios and
+five purification strengths ($6{,}600$ detections), and C2 adds $900$
+forgery evaluations, for $13{,}200$ logged detections in all. The sweeps ran as two
+H100 jobs of $2.7$ and $3.5$ hours on the same cluster. C2 ran as jobs of one or two schemes: GS and PRC on an H100
+($5.7$ hours), SFW and WIND on an A100 ($7.9$ hours), and Tree-Ring and
+Ring-ID, after a first job was assigned a GPU already held by another
+process, on an H100 and an A100, resuming from saved optimizer
+checkpoints.
+

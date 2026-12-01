@@ -1,0 +1,62 @@
+=== start 2026-11-17T15:50:23-08:00 job=132369 restart=0 host=g16.hpc.coe cvd=0
+NVIDIA H100 PCIe, 81559 MiB
+wmforge from /scratch/cmpe295-bertin/runs/cmpe261-checkin4-20261117T233359Z/repo/src/wmforge/__init__.py torch 2.10.0+cu128
+using device: cuda
+/scratch/cmpe295-bertin/runs/cmpe261-checkin3-20261026T230208-1dc8d6/venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:206: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+/scratch/cmpe295-bertin/runs/cmpe261-checkin3-20261026T230208-1dc8d6/venv/lib/python3.12/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Couldn't connect to the Hub: Cannot reach https://huggingface.co/api/models/Manojb/stable-diffusion-2-1-base/revision/0094d483a120f3f33dafbd187ea4aa60d10de75c: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable..
+Will try to load from local cache.
+/scratch/cmpe295-bertin/runs/cmpe261-checkin3-20261026T230208-1dc8d6/venv/lib/python3.12/site-packages/torch/functional.py:505: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4381.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+sweep image 0: 66 new rows in 257.2s
+sweep image 1: 66 new rows in 250.1s
+sweep image 2: 66 new rows in 248.9s
+sweep image 3: 66 new rows in 250.9s
+sweep image 4: 66 new rows in 241.3s
+sweep image 5: 66 new rows in 248.2s
+sweep image 6: 66 new rows in 249.6s
+sweep image 7: 66 new rows in 247.1s
+sweep image 8: 66 new rows in 248.1s
+sweep image 9: 66 new rows in 251.6s
+sweep image 10: 66 new rows in 250.8s
+sweep image 11: 66 new rows in 249.8s
+sweep image 12: 66 new rows in 249.6s
+sweep image 13: 66 new rows in 250.0s
+sweep image 14: 66 new rows in 252.2s
+sweep image 15: 66 new rows in 257.2s
+sweep image 16: 66 new rows in 254.6s
+sweep image 17: 66 new rows in 245.2s
+sweep image 18: 66 new rows in 248.5s
+sweep image 19: 66 new rows in 251.8s
+sweep image 20: 66 new rows in 253.2s
+sweep image 21: 66 new rows in 253.5s
+sweep image 22: 66 new rows in 249.9s
+sweep image 23: 66 new rows in 243.0s
+sweep image 24: 66 new rows in 253.3s
+sweep image 25: 66 new rows in 252.9s
+sweep image 26: 66 new rows in 256.2s
+sweep image 27: 66 new rows in 252.1s
+sweep image 28: 66 new rows in 253.3s
+sweep image 29: 66 new rows in 251.9s
+sweep image 30: 66 new rows in 253.4s
+sweep image 31: 66 new rows in 251.1s
+sweep image 32: 66 new rows in 249.6s
+sweep image 33: 66 new rows in 252.7s
+sweep image 34: 66 new rows in 250.0s
+sweep image 35: 66 new rows in 256.2s
+sweep image 36: 66 new rows in 246.6s
+sweep image 37: 66 new rows in 252.3s
+sweep image 38: 66 new rows in 254.1s
+sweep image 39: 66 new rows in 246.2s
+sweep image 40: 66 new rows in 251.4s
+sweep image 41: 66 new rows in 249.0s
+sweep image 42: 66 new rows in 252.1s
+sweep image 43: 66 new rows in 249.9s
+sweep image 44: 66 new rows in 249.5s
+sweep image 45: 66 new rows in 252.3s
+sweep image 46: 66 new rows in 254.9s
+sweep image 47: 66 new rows in 253.7s
+sweep image 48: 66 new rows in 256.8s
+sweep image 49: 66 new rows in 257.0s

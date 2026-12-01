@@ -4,7 +4,15 @@ CMPE 261 (Generative AI), San José State University, Fall 2026. Team project.
 
 Semantic watermarks for diffusion models are tested almost entirely against removal. This project measures the opposite failure: how often an attacker can make an innocent real photograph verify as watermarked.
 
-## Findings so far (Check-in 4 draft)
+## Final report and presentation (Nov 30, 2026)
+
+- **Report:** [`docs/report/Group6_CMPE261_Final_Report.pdf`](docs/report/Group6_CMPE261_Final_Report.pdf) (two-column IEEE, 10 pages). LaTeX source in [`docs/report/`](docs/report/); every table, figure and number in it is generated from the logs below by [`scripts/report_tables.py`](scripts/report_tables.py) and [`scripts/report_figures.py`](scripts/report_figures.py) (`docs/report/build.sh`).
+- **Slides:** [`docs/Group6_CMPE261_Final_Presentation.pptx`](docs/Group6_CMPE261_Final_Presentation.pptx), with the spoken script in the speaker notes.
+- **C2, attacker uses Stable Diffusion 1.5:** [`results/checkin4/c2/`](results/checkin4/c2/), 60 runs (6 schemes x 10 covers, to step 150). At step 150 the calibrated rule accepts 56 of 60 forgeries, exactly as many as with the provider's own model (C1), and the native rule 46 (C1: 49).
+- **Strength sweeps:** [`results/checkin4/sweeps/`](results/checkin4/sweeps/), 66 cells (6 crop ratios and 5 purification strengths per scheme), 6,600 detections. No scheme survives both crop and purification.
+- **Code and cluster logs:** `python -m wmforge.checkin4 c2-imprint` and `sweeps` in [`src/wmforge/checkin4.py`](src/wmforge/checkin4.py); protocol in [`docs/checkin-4-protocol.md`](docs/checkin-4-protocol.md); Slurm logs in [`results/checkin4/logs/`](results/checkin4/logs/).
+
+## Findings so far (Check-in 4 draft, kept for reference)
 
 The floor from Check-in 3 is frozen and written up as a draft project report ([`docs/Group6_CMPE261_CheckIn_4.pdf`](docs/Group6_CMPE261_CheckIn_4.pdf), source [`docs/checkin-4.md`](docs/checkin-4.md)). All six core semantic schemes on Stable Diffusion 2.1-base, at full size: 100 watermarked, 200 unwatermarked and 100 real COCO images per scheme for the baselines; imprint forgery (Mueller et al., CVPR 2025) with the provider's own model on ten real photographs per scheme, run to a fixed 150-step budget and scored at steps 50, 100 and 150; and four removal attacks on 100 watermarked images per scheme. Every result is given at the toolkit's native threshold and at a threshold calibrated to 1% false positives on the 200 unwatermarked images. 5,700 measurements in [`results/checkin3/full/`](results/checkin3/full/). Offline draft analyses and figures are in [`results/checkin4/`](results/checkin4/).
 
@@ -36,8 +44,8 @@ Against the commitments in [`docs/project-spec.md`](docs/project-spec.md):
 - **F1, clean and real-photo baselines:** done for 6 of 6 core schemes at full size (100 / 200 / 100); all six pass the inclusion rule.
 - **F2, imprint forgery, same-model attacker:** done for 6 of 6 core schemes, 10 covers each, fixed budgets of 50, 100 and 150 steps.
 - **F3, removal resistance:** done for 6 of 6 core schemes, four attacks on 100 watermarked images each.
-- **Draft report:** Check-in 4 ships the full draft and the C2 / strength-sweep runners. GPU numbers for C2 and the sweeps land in the final report.
-- **Next:** finish C2 imprint and the crop / purification strength sweeps on the CoE HPC cluster; try up to three extended schemes against the inclusion rule.
+- **C2 and strength sweeps:** done on the SJSU CoE HPC cluster (see the final report).
+- **Final report:** done, [`docs/report/Group6_CMPE261_Final_Report.pdf`](docs/report/Group6_CMPE261_Final_Report.pdf).
 
 Measured cost per imprint step: 4.8 s on an NVIDIA RTX PRO 6000, 18.6 s on an NVIDIA L4, 8.2 to 8.4 s on an NVIDIA A100 40 GB. The last 38 forgery covers and all removal runs took one 17-hour A100 job on the SJSU CoE HPC cluster.
 

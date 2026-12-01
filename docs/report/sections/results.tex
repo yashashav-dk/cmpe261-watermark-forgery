@@ -1,0 +1,183 @@
+% Results. Floor results (F1-F3) come from the frozen 5,700-row log via
+% generated/numbers.tex; C2 and sweep subsections carry status macros only
+% (no findings yet). Literal numbers without a macro: calibrated cut-offs
+% (*-calibration.json), Tree-Ring FPR interval (summary-v2.md), cover 32887
+% pre-attack verdict (measurements-v2.json).
+\providecommand{\wfinput}[1]{\IfFileExists{generated/#1.tex}{\input{generated/#1}}{}}
+\providecommand{\CtwoStatus}{\textit{[C2 status pending]}}
+\providecommand{\SweepStatus}{\textit{[sweep status pending]}}
+
+\section{Results}\label{sec:results}
+
+Brackets are $95\%$ Wilson intervals. ``Native'' and ``calibrated''
+refer to the rules~\eqref{eq:native} and~\eqref{eq:calib}.
+
+\subsection{Clean and real-photo baselines}
+
+\wfinput{tab_baselines}
+
+All six schemes pass the inclusion rule (Table~\ref{tab:baselines}).
+Natively, five flag none of the \NUnwatermarked{} unwatermarked
+generations and none of the \NReal{} real photographs. Tree-Ring flags
+\FPRGenNatTR/\NUnwatermarked{} unwatermarked generations ($4\%$
+[$2.0\%$, $7.7\%$], near the $5\%$ limit) and \FPRRealNatTR/\NReal{}
+real photographs with no attack at all. Ring-ID and SFW miss
+$5$ and $3$ watermarked images natively but none under the calibrated
+rule, whose distance cut-offs ($64.2$ and $67.8$) sit well beyond the
+native $50$; Tree-Ring's calibrated cut-off ($49.1$) is slightly stricter
+than its native one. Calibration on generated images does not transfer
+exactly to photographs: the calibrated GS and WIND tests flag
+\FPRRealCalGS/\NReal{} and \FPRRealCalWIND/\NReal{} real photographs.
+One of the GS photographs is a forgery cover (COCO 32887), so one
+calibrated GS acceptance below predates the attack; no other cover is
+flagged by either rule before the attack.
+
+\subsection{Forgery with the provider's model (C1)}
+
+\wfinput{tab_forgery_c1}
+\wfinput{fig_trajectories}
+
+Every scheme can be forged, though not on every photograph
+(Table~\ref{tab:forgery_c1}, Fig.~\ref{fig:trajectories}). At step $150$
+the native detectors of GS, PRC and WIND accept all \NCovers{} forgeries
+[\AccNatLoGSOneFifty\%, \AccNatHiGSOneFifty\%], SFW accepts
+\AccNatSFWOneFifty{} [\AccNatLoSFWOneFifty\%,
+\AccNatHiSFWOneFifty\%], and Tree-Ring and Ring-ID accept
+\AccNatTROneFifty{} [\AccNatLoTROneFifty\%, \AccNatHiTROneFifty\%].
+These intervals overlap, so the three Fourier ring schemes cannot be
+ranked against each other. GS and PRC are at
+\AccNatGSFifty/\NCovers{} by step $50$, WIND at
+\AccNatWINDFifty/\NCovers. No trajectory reverses under either rule:
+once accepted at an evaluated step, a cover stays accepted.
+
+The calibrated rule changes the picture for Ring-ID and SFW. Natively
+neither accepts any cover at step $50$ (\AccNatRIFifty/\NCovers{}
+[\AccNatLoRIFifty\%, \AccNatHiRIFifty\%]); under the calibrated rule
+Ring-ID accepts \AccCalRIFifty/\NCovers{} and SFW
+\AccCalSFWFifty/\NCovers{} at step $50$, and both reach
+\AccCalRIHundred/\NCovers{} by step $100$. Tree-Ring stays at
+\AccCalTROneFifty/\NCovers{} under both rules.
+
+\wfinput{tab_medians}
+
+\textbf{Forgeability order.} Over the covers that were accepted, the
+median first native acceptance step (Table~\ref{tab:medians}) is GS
+\MedAccGS, PRC \MedAccPRC, WIND \MedAccWIND, Tree-Ring \MedAccTR, SFW
+\MedAccSFW{} and Ring-ID \MedAccRI. Step $10$ is the first scored step,
+so GS's true median is at most \MedAccGS. Medians over accepted covers
+flatter the schemes that resisted; counting never-accepted covers as
+$>150$ gives Tree-Ring \MedCensTR, Ring-ID \MedCensRI{} and SFW
+\MedCensSFW. Either way the sign- and code-based schemes fall first, WIND
+next and the Fourier ring schemes last.
+
+\textbf{Native versus calibrated disagreement.} Of the \NImpDisagree{}
+budgeted forgeries per scheme ($10$ covers $\times$ $3$ budgets), the
+calibrated rule alone accepts \CalOnlyImpRI{} for Ring-ID and
+\CalOnlyImpSFW{} for SFW. For WIND it adds \CalOnlyImpWIND{}, all at
+step~$50$; the native rule alone accepts \NatOnlyImpTR{} Tree-Ring
+forgery; GS and PRC never disagree. On the $400$ removal-attacked images per
+scheme, the calibrated rule alone detects \CalOnlyRemRI{} (Ring-ID),
+\CalOnlyRemSFW{} (SFW), \CalOnlyRemWIND{} (WIND) and \CalOnlyRemPRC{} (PRC);
+the native rule alone, \NatOnlyRemTR{} (Tree-Ring).
+
+\subsection{Removal robustness}
+
+\wfinput{tab_removal}
+
+JPEG at quality \JpegQuality{} barely matters (Table~\ref{tab:removal}).
+The \CropRatio{} crop removes five of the six watermarks: at most
+\RemCropCalRI/\NRemovalPerAttack{} survive for GS, PRC, WIND, Ring-ID
+and SFW under either rule, while Tree-Ring keeps \RemCropNatTR{}
+(native) and \RemCropCalTR{} (calibrated). Purification splits the two
+rules: the native Ring-ID, SFW and WIND detectors find
+\RemPurNatRI/\NRemovalPerAttack{} purified images, while their
+calibrated tests still find \RemPurCalRI{} to \RemPurCalSFW; PRC keeps
+\RemPurNatPRC/\NRemovalPerAttack{} natively and
+\RemPurCalPRC/\NRemovalPerAttack{} with its score-only test. Blur shows
+the same split at a smaller scale (SFW: \RemBlurNatSFW{} native,
+\RemBlurCalSFW{} calibrated). GS survives JPEG, blur and purification
+completely and fails only on crop.
+
+\subsection{Image quality of the forgeries}
+
+\wfinput{tab_quality}
+\wfinput{fig_cover_psnr}
+
+Averaged over the \NForgeryTrials{} forgeries per budget
+(Table~\ref{tab:quality}), PSNR falls from \PSNRFifty\,dB at step $50$ to
+\PSNROneFifty\,dB at step $150$, SSIM from \SSIMFifty{} to
+\SSIMOneFifty, and LPIPS rises from \LPIPSFifty{} to \LPIPSOneFifty. At
+each budget the six scheme means lie within $0.2$\,dB of each other
+(\PSNRSchemeMinOneFifty--\PSNRSchemeMaxOneFifty\,dB at step $150$), as
+expected for an attack that never sees the scheme. What varies is the
+photograph (Fig.~\ref{fig:cover_psnr}): at step $150$ \PSNRHighN{} covers
+average \PSNRHighMin--\PSNRHighMax\,dB and the other \PSNRLowN{}
+\PSNRLowMin--\PSNRLowMax\,dB. At about $20$\,dB and SSIM below $0.5$ the
+changes are visible: these forgeries are not imperceptible at the
+budgets tested.
+
+\subsection{Forgery with a different model (C2)}\label{sec:res_c2}
+
+\wfinput{tab_c2}
+\wfinput{fig_c2_vs_c1}
+
+C2 repeats the C1 forgery with Stable Diffusion~1.5 as the attacker's
+model, on the same covers, keys, budgets and thresholds, with each
+reference regenerated from the same prompt and seed, so its rates are
+directly comparable with Table~\ref{tab:forgery_c1}. The attacker no
+longer holds the provider's weights, only a public model of the same
+family (Table~\ref{tab:c2}, Fig.~\ref{fig:c2_vs_c1}).
+
+\textbf{A different model forges as well as the provider's own.} GS and
+PRC accept all \CtwoNGSOneFifty{} C2 forgeries under both rules at
+every budget, already by step $50$, exactly as under C1. WIND accepts
+\CtwoAccNatWINDOneFifty/\CtwoNWINDOneFifty{} under both rules at
+step $150$, as under C1. SFW again splits the two rules: its
+calibrated test accepts \CtwoAccCalSFWFifty/\CtwoNSFWFifty{} C2
+forgeries already at step $50$ and \CtwoAccCalSFWOneFifty/\CtwoNSFWOneFifty{}
+at step $150$, while its native detector accepts
+\CtwoAccNatSFWOneFifty/\CtwoNSFWOneFifty{} (C1: $7/10$). Across all
+runs, the calibrated rules accept \CtwoForgedCalTotal{} of \CtwoNTotal{} C2
+forgeries at step $150$, exactly as many as under C1 ($56/60$), and the
+native rules \CtwoForgedNatTotal{} (C1: $49/60$).
+The Fourier ring schemes behave as under C1: Tree-Ring accepts
+\CtwoAccNatTROneFifty/\CtwoNTROneFifty{} C2 forgeries natively and
+\CtwoAccCalTROneFifty/\CtwoNTROneFifty{} under the calibrated rule at
+step $150$ (C1: $6/10$ under both), and Ring-ID
+\CtwoAccNatRIOneFifty/\CtwoNRIOneFifty{} natively and
+\CtwoAccCalRIOneFifty/\CtwoNRIOneFifty{} calibrated (C1: $6/10$ and
+$10/10$). Losing the provider's weights therefore barely slows the
+attacker.
+
+\subsection{Removal strength sweeps}\label{sec:res_sweep}
+
+\wfinput{fig_sweep_crop}
+\wfinput{fig_sweep_purification}
+
+The sweeps re-apply crop and purification to the same
+\NRemovalPerAttack{} watermarked images per scheme over the grids of
+Section~\ref{sec:method}, to locate where each rule stops detecting the
+watermark instead of relying on one default strength. The $66$ cells
+hold $6{,}600$ detections
+(Figs.~\ref{fig:sweep_crop} and~\ref{fig:sweep_purification}).
+
+\textbf{Crop breaks five of six schemes almost at once.} Keeping $95\%$
+of each side already removes every native detection except Tree-Ring's
+($98/100$). The calibrated tests of Ring-ID, GS and WIND still find
+$98$, $94$ and $100$ of $100$ at that ratio, but at most $13$ at $0.90$;
+SFW and PRC are at most $21$ and $3$ even at $0.95$. Tree-Ring degrades
+gradually instead ($83/77$ native/calibrated at $0.80$, $29/19$ at
+$0.60$), so the single crop setting of Table~\ref{tab:removal} is not a
+cliff edge for it but is well past the edge for the others.
+
+\textbf{Purification reverses the order.} GS keeps at least $99/100$
+under both rules at every strength up to $0.5$. The calibrated SFW and
+WIND tests also keep $100/100$ throughout, while their native detectors
+find $0$ (SFW) and, beyond strength $0.1$, at most $3$ (WIND). Ring-ID's
+calibrated test holds to strength $0.3$ ($95$) and then falls to $52$
+and $15$; PRC falls steadily ($99$ to $8$ calibrated). Tree-Ring, the
+only scheme that survives crop, is the most fragile here: $82$, $58$,
+$29$, $14$ and $3$ calibrated detections from strength $0.1$ to $0.5$.
+
+No scheme is robust to both edits, and which one looks robust depends
+on both the edit and the decision rule.

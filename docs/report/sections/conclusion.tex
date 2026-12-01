@@ -1,0 +1,39 @@
+% Conclusion: what was learned, as explicit takeaways, and future work.
+\section{Conclusion}\label{sec:conclusion}
+
+We asked whether a real photograph can be made to verify as watermarked
+by a provider that never generated it. Across six semantic watermarking
+schemes, $13{,}200$ detections and two attacker models, the answer
+is yes, cheaply, for every scheme we tested. Our main takeaways are:
+\begin{enumerate}
+  \item \textbf{A watermark match is not proof of origin.} With one
+  watermarked image, a public model and no key, every scheme accepted at
+  least $6$ of $10$ forged photographs at its own threshold, and three
+  accepted all $10$.
+  \item \textbf{The attacker does not need the provider's model.} With
+  Stable Diffusion~1.5, the calibrated detectors accepted
+  \CtwoForgedCalTotal{} of \CtwoNTotal{} forgeries, as many as with the
+  provider's model, and GS, PRC and WIND accepted every forgery under
+  both rules.
+  \item \textbf{Schemes must be compared at one operating point.} At a
+  common $1\%$ false-positive rate, Ring-ID and SFW, which look resistant
+  at their native thresholds, accepted $9$ and $10$ of $10$ forgeries
+  after $50$ steps; the same choice flips which schemes appear to survive
+  purification.
+  \item \textbf{Robustness to removal does not imply resistance to
+  forgery.} No scheme survived both a mild crop and strong purification,
+  and Gaussian Shading, the easiest scheme to forge, was the one that
+  purification could not remove.
+  \item \textbf{The forgeries are cheap but visible} (about $20$\,dB PSNR
+  after $150$ steps), so a perceptual check is a partial defense today
+  but not a guarantee.
+\end{enumerate}
+Providers should therefore publish their detector's operating point and
+its false-positive rate on real photographs, and pair watermarks with
+signed provenance metadata.
+
+Future work will add photographs, keys and seeds to tighten the
+intervals, add a different-architecture attacker and the remaining
+schemes (ROBIN, SEAL, GaussMarker), and test whether a perceptual
+constraint can make forgeries invisible or a detector change can make
+them fail.

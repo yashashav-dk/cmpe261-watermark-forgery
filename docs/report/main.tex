@@ -1,0 +1,101 @@
+% Group 6, CMPE 261 (Fall 2026) project report.
+% Build with ./build.sh (runs the figure/table generators, then tectonic).
+% The Check-in 4 variant is compiled from main_checkin.tex, which defines
+% \checkinvariant before inputting this file.
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts % allow \thanks (enrollment footnote) in conference mode
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage[table]{xcolor}
+\usepackage{url}
+\usepackage[hyphens]{xurl}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue!50!black,
+  pdftitle={Forging the Watermark},
+  pdfauthor={Kanaka Sarat Siripurapu, Latha Boralingaiah, Yashashav Devalapalli Kamalraj},
+}
+
+\graphicspath{{figures/}}
+
+% Repository links. Every repo link in the text goes through these macros so
+% the branch is named in exactly one place.
+%   \repohome          -> printed URL of the branch root (tree view)
+%   \repourl{path}     -> link to a file on the branch (blob view)
+%   \repotree{path}    -> link to a directory on the branch (tree view)
+%   \colaburl          -> printed Colab URL of the Check-in 4 notebook
+%   \driveurl          -> printed URL of the shared Drive folder
+\newcommand{\repobranch}{checkin4-results}
+\newcommand{\reporoot}{https://github.com/yashashav-dk/cmpe261-watermark-forgery}
+\newcommand{\repohomeurl}{\reporoot/tree/\repobranch}
+\makeatletter
+\newcommand{\wf@printurl}[1]{\begingroup\edef\wf@u{#1}\expandafter\nolinkurl\expandafter{\wf@u}\endgroup}
+\newcommand{\repohome}{\href{\repohomeurl}{\wf@printurl{\repohomeurl}}}
+\newcommand{\repourl}[1]{\href{\reporoot/blob/\repobranch/#1}{\texttt{\detokenize{#1}}}}
+\newcommand{\repotree}[1]{\href{\reporoot/tree/\repobranch/#1}{\texttt{\detokenize{#1}}}}
+\newcommand{\colabnotebookurl}{https://colab.research.google.com/github/yashashav-dk/cmpe261-watermark-forgery/blob/\repobranch/notebooks/04\string_checkin4\string_colab.ipynb}
+\newcommand{\colaburl}{\href{\colabnotebookurl}{\wf@printurl{\colabnotebookurl}}}
+\makeatother
+\newcommand{\driveurl}{\url{https://drive.google.com/drive/folders/1wkXOxPjfI648JPod1Fi2m9ItfrPvWVIT}}
+
+% Variant flag: true only for the Check-in 4 build.
+\newif\ifcheckin
+\ifdefined\checkinvariant\checkintrue\fi
+
+% Generated numbers (scripts/report_tables.py). Every result value in the
+% prose should come from a macro defined here.
+\IfFileExists{generated/numbers.tex}{\input{generated/numbers}}{}
+
+% Keep an empty bibliography (no \cite yet) from stopping the build.
+\makeatletter
+\let\wf@oldendthebib\endthebibliography
+\def\endthebibliography{\ifnum\value{enumiv}=0\relax\item[]\fi\wf@oldendthebib}
+\makeatother
+
+\begin{document}
+
+\title{Forging the Watermark: How Often Can an Attacker Make a Real Photo Verify as Watermarked?}
+
+\author{\IEEEauthorblockN{Kanaka Sarat Siripurapu, Latha Boralingaiah, and Yashashav Devalapalli Kamalraj\thanks{All three authors are enrolled in CMPE~261 (Fall 2026) at San Jos\'e State University; there are no contributors outside the class.}}
+\IEEEauthorblockA{Department of Computer Engineering, San Jos\'e State University, San Jos\'e, CA, USA\\
+\{kanakasarat.siripurapu, latha.boralingaiah, yashashav.devalapallikamalraj\}@sjsu.edu}}
+
+\maketitle
+
+\IfFileExists{sections/abstract.tex}{\input{sections/abstract}}{}
+\IfFileExists{sections/introduction.tex}{\input{sections/introduction}}{}
+\IfFileExists{sections/related_work.tex}{\input{sections/related_work}}{}
+\IfFileExists{sections/threat_model.tex}{\input{sections/threat_model}}{}
+\IfFileExists{sections/method.tex}{\input{sections/method}}{}
+\IfFileExists{sections/experimental_setup.tex}{\input{sections/experimental_setup}}{}
+\IfFileExists{sections/results.tex}{\input{sections/results}}{}
+\IfFileExists{sections/discussion.tex}{\input{sections/discussion}}{}
+\IfFileExists{sections/conclusion.tex}{\input{sections/conclusion}}{}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\ifcheckin
+  \clearpage
+  \IfFileExists{sections/checkin4_supplement.tex}{\input{sections/checkin4_supplement}}{}
+\fi
+
+% Unnumbered "Disclosures" section (sections/ai_disclosure.tex): the last thing
+% in both variants, on its own page in one column, after the references (and
+% after the Check-in 4 supplement).
+\IfFileExists{sections/ai_disclosure.tex}{%
+  \clearpage
+  \onecolumn
+  \input{sections/ai_disclosure}}{}
+
+\end{document}
